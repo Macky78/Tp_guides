@@ -22,13 +22,23 @@ public class JeuJustePrix {
         Random random = new Random();
         Scanner scanner = new Scanner(System.in);
 
-        int justePrix = random.nextInt(100) + 1; // Nombre entre 1 et 100
+        int justePrix = random.nextInt(100) + 1;
         System.out.println("=== BIENVENUE AU JUSTE PRIX ===");
-        System.out.print("Proposez un prix (entre 1 et 100) : ");
-        int proposition = scanner.nextInt();
 
-        System.out.println("Vous avez proposé : " + proposition);
-        System.out.println("(Debug / test : le juste prix est " + justePrix + ")");
+        boolean trouve = false;
+        while (!trouve) {
+            System.out.print("Proposez un prix (entre 1 et 100) : ");
+            int proposition = scanner.nextInt();
+
+            if (proposition < justePrix) {
+                System.out.println("C'est PLUS !");
+            } else if (proposition > justePrix) {
+                System.out.println("C'est MOINS !");
+            } else {
+                System.out.println("Bravo ! Vous avez trouvé le juste prix : " + justePrix);
+                trouve = true;
+            }
+        }
 
         scanner.close();
     }
